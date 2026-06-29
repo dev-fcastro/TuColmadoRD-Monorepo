@@ -38,7 +38,7 @@ jobs:
       reports: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.reports }}
       swarm:   ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.swarm }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
         id: filter
         with:
@@ -61,10 +61,10 @@ jobs:
       run:
         working-directory: services/catalog-service
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Cache Cargo
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -90,10 +90,10 @@ jobs:
       run:
         working-directory: services/reports-service
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Cache Cargo
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -124,7 +124,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set image metadata
         id: meta
@@ -166,7 +166,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set image metadata
         id: meta
@@ -211,7 +211,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Copy Swarm configs to VPS
         uses: appleboy/scp-action@v1.0.0
